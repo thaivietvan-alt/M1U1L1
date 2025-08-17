@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive PDF (All Sentences with Audio)</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#0b1020;color:#e5e7eb}
+header{position:sticky;top:0;background:linear-gradient(180deg,rgba(11,16,32,.95),rgba(11,16,32,.6));padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
+h1{margin:0;font-size:16px} .sub{font-size:12px;color:#94a3b8}
+.page{position:relative;max-width:980px;margin:14px auto;padding:0 10px}
+.page img{width:100%;height:auto;display:block;border:1px solid rgba(255,255,255,.1);box-shadow:0 8px 24px rgba(0,0,0,.35);border-radius:8px}
+.hotspot{position:absolute;transform:translate(-50%,-50%);background:rgba(34,211,238,.18);border:1px solid rgba(34,211,238,.5);border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hotspot::after{content:"🔊";}
+footer{padding:20px 12px 30px;text-align:center;color:#94a3b8;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Interactive PDF — tap the 🔊 near any text to hear it</h1>
+  <div class="sub">If you don't hear sound, switch off Silent Mode and increase volume. Works in Safari/Chrome.</div>
+</header>
+<div id="pages"></div>
+<footer>Powered by Web Speech API (UK voice preferred).</footer>
+<script>
+let model={"pages": [[{"x": 50.01, "y": 14.53, "text": "B\u00e1o B\u00e0i Tu\u1ea7n B\u00e1o B\u00e0i Tu\u1ea7n"}, {"x": 86.19, "y": 9.76, "text": "<image: ICCBased(RGB,Google/Skia/7C5FA2151397474A0486BBCC83733D59), width: 540, height: 540, bpc: 8>"}, {"x": 31.67, "y": 47.45, "text": "<image: ICCBased(RGB,Google/Skia/7C5FA2151397474A0486BBCC83733D59), width: 750, height: 250, bpc: 8>"}, {"x": 36.85, "y": 47.45, "text": "<image: ICCBased(RGB,Google/Skia/7C5FA2151397474A0486BBCC83733D59), width: 750, height: 250, bpc: 8>"}, {"x": 18.33, "y": 61.02, "text": "<image: ICCBased(RGB,Google/Skia/7C5FA2151397474A0486BBCC83733D59), width: 1250, height: 1250, bpc: 8>"}, {"x": 81.64, "y": 61.02, "text": "<image: ICCBased(RGB,Google/Skia/7C5FA2151397474A0486BBCC83733D59), width: 1250, height: 1250, bpc: 8>"}, {"x": 50.02, "y": 61.02, "text": "<image: ICCBased(RGB,Google/Skia/7C5FA2151397474A0486BBCC83733D59), width: 1250, height: 1250, bpc: 8>"}, {"x": 81.64, "y": 48.12, "text": "H\u01af\u1edaNG D\u1eaaN"}, {"x": 81.64, "y": 50.44, "text": "S\u1eec D\u1ee4NG IPRO"}, {"x": 49.95, "y": 34.48, "text": "https://ipro.ismart.edu.vn https://ipro.ismart.edu.vn"}, {"x": 50.01, "y": 27.98, "text": "Vui l\u00f2ng truy c\u1eadp Vui l\u00f2ng truy c\u1eadp"}, {"x": 50.01, "y": 40.94, "text": "ho\u1eb7c qu\u00e9t m\u00e3 \u0111\u1ec3 t\u1ea3i iPRO v\u00e0 \u00f4n t\u1eadp ho\u1eb7c qu\u00e9t m\u00e3 \u0111\u1ec3 t\u1ea3i iPRO v\u00e0 \u00f4n t\u1eadp"}, {"x": 50.01, "y": 87.43, "text": "Hotline: 1900 088 893 Hotline: 1900 088 893"}], [{"x": 33.48, "y": 17.7, "text": "<image: ICCBased(RGB,Google/Skia/7C5FA2151397474A0486BBCC83733D59), width: 946, height: 112, bpc: 8>"}, {"x": 23.04, "y": 53.32, "text": "<image: ICCBased(RGB,Google/Skia/7C5FA2151397474A0486BBCC83733D59), width: 883, height: 856, bpc: 8>"}, {"x": 77.39, "y": 85.85, "text": "<image: ICCBased(RGB,Google/Skia/7C5FA2151397474A0486BBCC83733D59), width: 1058, height: 793, bpc: 8>"}, {"x": 24.81, "y": 86.07, "text": "<image: ICCBased(RGB,Google/Skia/7C5FA2151397474A0486BBCC83733D59), width: 1058, height: 793, bpc: 8>"}, {"x": 23.04, "y": 44.64, "text": "circle h\u00ecnh tr\u00f2n"}, {"x": 77.36, "y": 43.36, "text": "triangle"}, {"x": 77.36, "y": 46.24, "text": "h\u00ecnh tam gi\u00e1c"}, {"x": 23.04, "y": 75.44, "text": "square h\u00ecnh vu\u00f4ng"}, {"x": 76.99, "y": 75.51, "text": "rectangle h\u00ecnh ch\u1eef nh\u1eadt"}, {"x": 49.21, "y": 18.53, "text": "www.ipro.ismart.edu.vn Circle, triangle, square and rectangle"}, {"x": 50.01, "y": 29.48, "text": "What shape is it? It is a circle."}, {"x": 50.01, "y": 3.64, "text": "DigiMaths 1 DigiMaths 1"}, {"x": 9.0, "y": 13.43, "text": "<image: DeviceRGB, width: 703, height: 235, bpc: 8>"}, {"x": 50.01, "y": 9.47, "text": "UNIT 1: BASIC SHAPES"}]]};
+let voices=[],voiceUK=null;
+function loadVoices(){voices=speechSynthesis.getVoices()||[];
+  voiceUK=voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('en-gb')) || voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('en'));}
+speechSynthesis.onvoiceschanged=loadVoices; loadVoices();
+function speak(t){speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); if(voiceUK)u.voice=voiceUK; u.lang=(voiceUK&&voiceUK.lang)||'en-GB'; speechSynthesis.speak(u);}
+
+const pagesDiv=document.getElementById('pages');
+model.pages.forEach((spots,idx)=>{
+  const wrap=document.createElement('div'); wrap.className='page';
+  wrap.innerHTML=`<img src="page_${idx+1}.jpg" alt="Page ${idx+1}">`;
+  spots.forEach(h=>{ const d=document.createElement('div'); d.className='hotspot';
+    d.style.left=h.x+'%'; d.style.top=h.y+'%'; d.title=h.text; d.onclick=()=>speak(h.text); wrap.appendChild(d); });
+  pagesDiv.appendChild(wrap);
+});
+</script>
+</body>
+</html>
